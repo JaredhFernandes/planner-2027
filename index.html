@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro" data-chuva="sim">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161D">
+<title>Planner 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<nav id="trilho" aria-label="Módulos"></nav>
+<main>
+  <div id="tela"></div>
+  <footer class="rodape">
+    <span id="ajustes" class="linha"></span>
+    <button class="btn" id="exportar">Salvar cópia dos dados</button>
+    <button class="btn" id="importar">Abrir cópia</button>
+    <input type="file" id="arquivo" accept=".json" hidden>
+    <p class="nota">Os dados ficam neste aparelho e no seu repositório privado do GitHub.</p>
+  </footer>
+</main>
+
+<dialog class="folha" id="folha" aria-label="Registrar"></dialog>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<div class="dica" id="dica" hidden></div>
+
+<script src="carrega.js"></script>
+</body>
+</html>
