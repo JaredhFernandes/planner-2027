@@ -3,10 +3,10 @@
    Escuro: quarto com a luz baixa num dia de chuva. O âmbar do abajur só no dia de hoje e na ação principal.
    Claro: papel, tinta azul e marca-texto. Sem emoji e sem etiqueta colorida. */
 :root { --f: "JetBrains Mono", Consolas, "Courier New", monospace; }
-[data-tema="escuro"] { color-scheme: dark; --fundo: #14161D; --faixa: #1C1F28; --alto: #262A35; --passou: #181A22; --texto: #E4DDD0; --fraco: #969CAA; --fio: #2C313D;
-  --destaque: #E9B872; --nodestaque: #14161D; --marca: #E9B872; --namarca: #14161D; --caneta: #9DB4DE; --feito: #8FC0A0; --saida: #DE9184;
-  --bloco: #222838; --blocoh: #2A3145; --blocook: #1E2A26; --listra: #1F222B; --vazio: #262A35;
-  --passa: rgba(228,221,208,.06); --sombra: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6); --s1: #338ced; --s2: #e76624; --s3: #00a888; }
+[data-tema="escuro"] { color-scheme: dark; --fundo: #0E1017; --faixa: #161A24; --alto: #202637; --passou: #11131B; --texto: #DDE3EE; --fraco: #8C96AA; --fio: #252B3A;
+  --destaque: #3B95F2; --nodestaque: #07111F; --marca: #E8935A; --namarca: #1A0F08; --caneta: #6FB1F5; --feito: #7FC48D; --saida: #E5737A;
+  --bloco: #162138; --blocoh: #1C2B49; --blocook: #13261E; --listra: #151822; --vazio: #202637;
+  --passa: rgba(221,227,238,.06); --sombra: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6); --s1: #338ced; --s2: #e76624; --s3: #00a888; }
 [data-tema="claro"] { color-scheme: light; --fundo: #F5F6F8; --faixa: #FFFFFF; --alto: #E9ECF1; --passou: #F3F4F7; --texto: #17233A; --fraco: #5B6578; --fio: #DDE1E8;
   --destaque: #1D4ED8; --nodestaque: #FFFFFF; --marca: #FFE66B; --namarca: #17233A; --caneta: #1D4ED8; --feito: #1B7F4B; --saida: #B93A2E;
   --bloco: #EEF2FD; --blocoh: #E2E9FB; --blocook: #EAF5EE; --listra: #ECEEF2; --vazio: #EEF0F4;
@@ -15,7 +15,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 14px/1.55 var(--f); min-height: 100vh; }
 /* A luz do abajur, no canto de cima, e a chuva na janela. */
-[data-tema="escuro"] body { background: radial-gradient(900px 620px at 0 0, rgba(233,184,114,.085), transparent 70%) fixed, var(--fundo); }
+[data-tema="escuro"] body { background: radial-gradient(900px 620px at 0 0, rgba(1,110,218,.10), transparent 70%) fixed, var(--fundo); }
 [data-tema="escuro"][data-chuva="sim"] body::before { content: ""; position: fixed; inset: -200px 0 0 0; pointer-events: none; z-index: 0; opacity: .5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='200'%3E%3Cg stroke='%239DB4DE' stroke-width='1' stroke-linecap='round' opacity='.22'%3E%3Cpath d='M30 10l-5 26M92 70l-5 26M150 22l-5 26M198 120l-5 26M60 140l-5 26M124 160l-4 20'/%3E%3C/g%3E%3C/svg%3E");
   animation: chuva 1.1s linear infinite; }
@@ -269,10 +269,11 @@ input:not([type="checkbox"]):hover, select:hover { border-color: var(--fraco); }
 
 /* Capa: o desenho em pixel (capa.js) ou o arquivo que o dono escolheu. */
 [hidden] { display: none !important; }
-#capa { height: clamp(170px, 21.5vw, 430px); overflow: hidden; background: #0d0f16; position: relative; }
-#capa iframe { position: absolute; left: 0; top: 50%; width: 100%; height: auto; aspect-ratio: 16 / 9; transform: translateY(-61.5%); border: 0; pointer-events: none; opacity: 0; transition: opacity .8s; }
-#capa.video iframe { opacity: 1; }
-#capa canvas, #capa img, #capa video { display: block; width: 100%; height: 100%; }
+#capa { height: clamp(200px, 30vw, 440px); overflow: hidden; background: #0B0C12; position: relative; }
+#capa canvas.remoto { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
+#capa.video canvas.remoto { opacity: 1; }
+#capa video.fonte { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+#capa canvas, #capa img, #capa video:not(.fonte) { display: block; width: 100%; height: 100%; }
 #capa canvas { image-rendering: pixelated; }
 #capa img, #capa video { object-fit: cover; }
 
@@ -281,8 +282,8 @@ input:not([type="checkbox"]):hover, select:hover { border-color: var(--fraco); }
 .inicio h2, .cols > div > h2:first-child { margin-top: 0; }
 .conta { color: var(--fraco); font-style: normal; font-weight: 400; font-size: 13px; margin-left: 8px; }
 .fichas { display: flex; gap: 4px; }
-.ficha { flex: 1; height: 96px; border-radius: 6px; background: #7FB58F; color: #10241a; display: grid; place-items: center; font-weight: 700; font-size: 44px; position: relative; }
-.ficha::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid rgba(16,36,26,.35); }
+.ficha { flex: 1; height: 96px; border-radius: 6px; background: #2F8CEB; color: #06142A; display: grid; place-items: center; font-weight: 700; font-size: 44px; position: relative; }
+.ficha::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid rgba(6,20,42,.35); }
 .ficha small { position: absolute; left: 8px; bottom: 5px; font-size: 9px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .cont { margin-top: 14px; background: var(--faixa); border: 1px solid var(--fio); border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--fraco); font-size: 12px; }
 .cont b { display: block; color: var(--texto); font-size: 17px; }
