@@ -36,10 +36,6 @@ html[data-tema="escuro"]::before { content: ""; position: fixed; inset: 0; z-ind
   --destaque: #5DB7C6; --nodestaque: #041417; --marca: #E6C65C; --namarca: #1A1503; --caneta: #7CCAD6; --feito: #9BCB7A; --saida: #E8707F;
   --bloco: #172226; --blocoh: #1E2E33; --blocook: #17241A; --listra: #131410; --vazio: #21231D;
   --luz1: rgba(55,137,150,.24); --luz2: rgba(230,198,92,.08); --luz3: rgba(55,137,150,.13); --ceu1: #151A16; --ceu2: #10120C; --ceu3: #0B0C08; --ceu4: #100E08; }
-[data-tema="escuro"][data-capa="planeta"] { --fundo: #05070D; --faixa: #0E131C; --alto: #182030; --passou: #080A11; --texto: #E3EAF2; --fraco: #8795A8; --fio: #1D2636;
-  --destaque: #F2A65A; --nodestaque: #1D1004; --marca: #58BFD6; --namarca: #03161C; --caneta: #6FA8E8; --feito: #86C9A4; --saida: #E8737A;
-  --bloco: #0F1D33; --blocoh: #152844; --blocook: #10231F; --listra: #0B0F17; --vazio: #182030;
-  --luz1: rgba(8,75,102,.48); --luz2: rgba(3,57,119,.24); --luz3: rgba(242,166,90,.10); --ceu1: #071226; --ceu2: #05080F; --ceu3: #030409; --ceu4: #05070D; }
 [data-tema="escuro"][data-capa="estudio"] { --fundo: #121016; --faixa: #1B1820; --alto: #27232E; --passou: #15131A; --texto: #E7E2EA; --fraco: #9A94A6; --fio: #2D2936;
   --destaque: #8E8DE6; --nodestaque: #0C0B22; --marca: #E39A7E; --namarca: #1D0E08; --caneta: #A9A8F0; --feito: #8FC7A0; --saida: #E8737A;
   --bloco: #1E1D33; --blocoh: #272645; --blocook: #18241D; --listra: #17151C; --vazio: #27232E;
@@ -297,6 +293,11 @@ input:not([type="checkbox"]):hover, select:hover { border-color: var(--fraco); }
 #capa.video canvas.remoto { opacity: 1; }
 #capa canvas.remoto { image-rendering: auto; }
 #capa canvas.nitida { filter: url(#capaNitida); }
+#capa.ajuste { cursor: grab; touch-action: none; user-select: none; outline: 2px solid var(--destaque); outline-offset: -2px; }
+#capa.ajuste:active { cursor: grabbing; }
+#capaBarra { position: absolute; right: 12px; bottom: 12px; left: 12px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; cursor: default; }
+#capaBarra span { margin-right: auto; padding: 5px 10px; border-radius: 6px; background: rgba(8,9,13,.78); color: #E6EAF0; font-size: 12px; }
+#capaBarra .btn:not(.pri) { background: rgba(8,9,13,.78); color: #E6EAF0; border-color: rgba(255,255,255,.22); }
 #capa video.fonte { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 #capa canvas, #capa img, #capa video:not(.fonte) { display: block; width: 100%; height: 100%; }
 #capa canvas { image-rendering: pixelated; }
