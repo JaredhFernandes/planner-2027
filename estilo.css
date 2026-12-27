@@ -1,12 +1,12 @@
 /* Planner 2027, estilo "Terminal" (prévia aprovada: D:\metas-2027\previas\d-notion.html, exemplo 1) com tema lofi.
    Uma página como documento: barra de módulos no topo, capa em pixel, fonte de máquina de escrever, listas de marcar.
-   Escuro: as cores do vídeo da capa, um quarto de noite com a janela para a cidade. Azul de tela na ação principal, laranja no dia de hoje.
+   Escuro: as cores da arte da capa, uma clareira de sol numa floresta em pixel. Verde-limão do sol na ação principal, laranja no dia de hoje.
    Claro: papel, tinta azul e marca-texto. Sem emoji e sem etiqueta colorida. */
 :root { --f: "JetBrains Mono", Consolas, "Courier New", monospace; }
-[data-tema="escuro"] { color-scheme: dark; --fundo: #0E1017; --faixa: #161A24; --alto: #202637; --passou: #11131B; --texto: #DDE3EE; --fraco: #8C96AA; --fio: #252B3A;
-  --destaque: #3B95F2; --nodestaque: #07111F; --marca: #E8935A; --namarca: #1A0F08; --caneta: #6FB1F5; --feito: #7FC48D; --saida: #E5737A;
-  --bloco: #162138; --blocoh: #1C2B49; --blocook: #13261E; --listra: #151822; --vazio: #202637;
-  --passa: rgba(221,227,238,.06); --sombra: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6); --s1: #338ced; --s2: #e76624; --s3: #00a888; }
+[data-tema="escuro"] { color-scheme: dark; --fundo: #0A1513; --faixa: #111F1B; --alto: #1A2C26; --passou: #0C1815; --texto: #E4E8D8; --fraco: #8FA097; --fio: #20332C;
+  --destaque: #B9C452; --nodestaque: #141804; --marca: #E08A5E; --namarca: #1C0D05; --caneta: #A6D46F; --feito: #7CC8A0; --saida: #E5787A;
+  --bloco: #142A22; --blocoh: #1A382D; --blocook: #15301F; --listra: #0E1A17; --vazio: #1A2C26;
+  --passa: rgba(228,232,216,.06); --sombra: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6); --s1: #338ced; --s2: #e76624; --s3: #00a888; }
 [data-tema="claro"] { color-scheme: light; --fundo: #F5F6F8; --faixa: #FFFFFF; --alto: #E9ECF1; --passou: #F3F4F7; --texto: #17233A; --fraco: #5B6578; --fio: #DDE1E8;
   --destaque: #1D4ED8; --nodestaque: #FFFFFF; --marca: #FFE66B; --namarca: #17233A; --caneta: #1D4ED8; --feito: #1B7F4B; --saida: #B93A2E;
   --bloco: #EEF2FD; --blocoh: #E2E9FB; --blocook: #EAF5EE; --listra: #ECEEF2; --vazio: #EEF0F4;
@@ -14,32 +14,16 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 14px/1.55 var(--f); min-height: 100vh; }
-/* Fundo do tema escuro: o mesmo clima do vídeo da capa. Azul de noite em cima, o brilho da tela de um lado, as luzes da cidade do outro, e o chão quente embaixo. */
+/* Fundo do tema escuro: o mesmo clima da arte da capa. O sol entrando pelo canto de cima, o verde da mata e a sombra embaixo. */
 [data-tema="escuro"] body { background: none; }
-html[data-tema="escuro"] { background: #0D0F17; }
+html[data-tema="escuro"] { background: #08120F; }
 html[data-tema="escuro"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
   radial-gradient(60vw 55vh at 8% 22%, var(--luz1), transparent 70%),
   radial-gradient(50vw 50vh at 94% 34%, var(--luz2), transparent 70%),
   radial-gradient(90vw 45vh at 50% 108%, var(--luz3), transparent 72%),
   linear-gradient(180deg, var(--ceu1) 0%, var(--ceu2) 32%, var(--ceu3) 64%, var(--ceu4) 100%); }
-[data-tema="escuro"] { --luz1: rgba(1,110,218,.22); --luz2: rgba(204,114,102,.16); --luz3: rgba(98,46,22,.42); --ceu1: #1A2340; --ceu2: #121829; --ceu3: #0D0F17; --ceu4: #150F10; }
-/* Cada papel de parede da lista (capa.js) traz as cores dele. Sem bloco próprio, valem as do quarto, acima. */
-[data-tema="escuro"][data-capa="padaria"] { --fundo: #0D1118; --faixa: #151B25; --alto: #1F2733; --passou: #10141C; --texto: #E6E1D6; --fraco: #909AA6; --fio: #252E3A;
-  --destaque: #F0914B; --nodestaque: #1C0E05; --marca: #6FC2B8; --namarca: #06181A; --caneta: #EDA96F; --feito: #9CC777; --saida: #E5737A;
-  --bloco: #1A2230; --blocoh: #222D3F; --blocook: #16261C; --listra: #131821; --vazio: #1F2733;
-  --luz1: rgba(219,132,72,.20); --luz2: rgba(47,125,128,.22); --luz3: rgba(122,59,23,.42); --ceu1: #15222F; --ceu2: #101722; --ceu3: #0C0F16; --ceu4: #17100C; }
-[data-tema="escuro"][data-capa="codigo"] { --fundo: #111213; --faixa: #1A1B1E; --alto: #25272C; --passou: #141516; --texto: #EDF2EE; --fraco: #9499A1; --fio: #2B2D33;
-  --destaque: #5C88F2; --nodestaque: #070D1C; --marca: #EE8D4E; --namarca: #1A0D05; --caneta: #8FAAF4; --feito: #8CC79A; --saida: #E86A5E;
-  --bloco: #1B2033; --blocoh: #232A45; --blocook: #16241B; --listra: #17181B; --vazio: #25272C;
-  --luz1: rgba(40,73,151,.30); --luz2: rgba(151,88,54,.16); --luz3: rgba(40,73,151,.14); --ceu1: #1D1F27; --ceu2: #151618; --ceu3: #101112; --ceu4: #14100E; }
-[data-tema="escuro"][data-capa="editor"] { --fundo: #0D0E0B; --faixa: #161713; --alto: #21231D; --passou: #10110D; --texto: #E8EAE0; --fraco: #94988A; --fio: #282A23;
-  --destaque: #5DB7C6; --nodestaque: #041417; --marca: #E6C65C; --namarca: #1A1503; --caneta: #7CCAD6; --feito: #9BCB7A; --saida: #E8707F;
-  --bloco: #172226; --blocoh: #1E2E33; --blocook: #17241A; --listra: #131410; --vazio: #21231D;
-  --luz1: rgba(55,137,150,.24); --luz2: rgba(230,198,92,.08); --luz3: rgba(55,137,150,.13); --ceu1: #151A16; --ceu2: #10120C; --ceu3: #0B0C08; --ceu4: #100E08; }
-[data-tema="escuro"][data-capa="estudio"] { --fundo: #121016; --faixa: #1B1820; --alto: #27232E; --passou: #15131A; --texto: #E7E2EA; --fraco: #9A94A6; --fio: #2D2936;
-  --destaque: #8E8DE6; --nodestaque: #0C0B22; --marca: #E39A7E; --namarca: #1D0E08; --caneta: #A9A8F0; --feito: #8FC7A0; --saida: #E8737A;
-  --bloco: #1E1D33; --blocoh: #272645; --blocook: #18241D; --listra: #17151C; --vazio: #27232E;
-  --luz1: rgba(71,70,130,.34); --luz2: rgba(160,88,74,.15); --luz3: rgba(71,70,130,.15); --ceu1: #1E1C2B; --ceu2: #16141C; --ceu3: #100E14; --ceu4: #15100F; }
+[data-tema="escuro"] { --luz1: rgba(152,169,81,.20); --luz2: rgba(28,67,49,.34); --luz3: rgba(9,27,27,.5); --ceu1: #15291F; --ceu2: #0C1C18; --ceu3: #08120F; --ceu4: #060E0D; }
+/* Cada papel de parede da lista (capa.js) pode trazer as cores dele num bloco [data-tema="escuro"][data-capa="id"]. Sem bloco, valem as da floresta, acima. */
 #trilho, main { position: relative; z-index: 1; }
 
 button, input, select { font: inherit; color: inherit; }
