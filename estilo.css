@@ -24,6 +24,10 @@ html[data-tema="escuro"]::before { content: ""; position: fixed; inset: 0; z-ind
   linear-gradient(180deg, var(--ceu1) 0%, var(--ceu2) 32%, var(--ceu3) 64%, var(--ceu4) 100%); }
 [data-tema="escuro"] { --luz1: rgba(152,169,81,.20); --luz2: rgba(28,67,49,.34); --luz3: rgba(9,27,27,.5); --ceu1: #15291F; --ceu2: #0C1C18; --ceu3: #08120F; --ceu4: #060E0D; }
 /* Cada papel de parede da lista (capa.js) pode trazer as cores dele num bloco [data-tema="escuro"][data-capa="id"]. Sem bloco, valem as da floresta, acima. */
+[data-tema="escuro"][data-capa="visao"] { --fundo: #050B03; --faixa: #0C1608; --alto: #16240F; --passou: #070E05; --texto: #E0EBD6; --fraco: #8AA07C; --fio: #1B2B13;
+  --destaque: #8FE03C; --nodestaque: #0A1802; --marca: #E8B04A; --namarca: #1A1003; --caneta: #A8EC58; --feito: #6DBE7B; --saida: #E5787A;
+  --bloco: #12240A; --blocoh: #19310D; --blocook: #142B12; --listra: #0A1307; --vazio: #16240F;
+  --luz1: rgba(76,143,9,.26); --luz2: rgba(37,81,3,.30); --luz3: rgba(11,26,1,.5); --ceu1: #132906; --ceu2: #0B1805; --ceu3: #060C03; --ceu4: #040702; }
 #trilho, main { position: relative; z-index: 1; }
 
 button, input, select { font: inherit; color: inherit; }
