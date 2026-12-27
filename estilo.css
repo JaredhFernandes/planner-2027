@@ -18,10 +18,20 @@ body { margin: 0; background: var(--fundo); color: var(--texto); font: 14px/1.55
 [data-tema="escuro"] body { background: none; }
 html[data-tema="escuro"] { background: #0D0F17; }
 html[data-tema="escuro"]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
-  radial-gradient(60vw 55vh at 8% 22%, rgba(1,110,218,.22), transparent 70%),
-  radial-gradient(50vw 50vh at 94% 34%, rgba(204,114,102,.16), transparent 70%),
-  radial-gradient(90vw 45vh at 50% 108%, rgba(98,46,22,.42), transparent 72%),
-  linear-gradient(180deg, #1A2340 0%, #121829 32%, #0D0F17 64%, #150F10 100%); }
+  radial-gradient(60vw 55vh at 8% 22%, var(--luz1), transparent 70%),
+  radial-gradient(50vw 50vh at 94% 34%, var(--luz2), transparent 70%),
+  radial-gradient(90vw 45vh at 50% 108%, var(--luz3), transparent 72%),
+  linear-gradient(180deg, var(--ceu1) 0%, var(--ceu2) 32%, var(--ceu3) 64%, var(--ceu4) 100%); }
+[data-tema="escuro"] { --luz1: rgba(1,110,218,.22); --luz2: rgba(204,114,102,.16); --luz3: rgba(98,46,22,.42); --ceu1: #1A2340; --ceu2: #121829; --ceu3: #0D0F17; --ceu4: #150F10; }
+/* Cada papel de parede da lista (capa.js) traz as cores dele. Sem bloco próprio, valem as do quarto, acima. */
+[data-tema="escuro"][data-capa="padaria"] { --fundo: #0D1118; --faixa: #151B25; --alto: #1F2733; --passou: #10141C; --texto: #E6E1D6; --fraco: #909AA6; --fio: #252E3A;
+  --destaque: #F0914B; --nodestaque: #1C0E05; --marca: #6FC2B8; --namarca: #06181A; --caneta: #EDA96F; --feito: #9CC777; --saida: #E5737A;
+  --bloco: #1A2230; --blocoh: #222D3F; --blocook: #16261C; --listra: #131821; --vazio: #1F2733;
+  --luz1: rgba(219,132,72,.20); --luz2: rgba(47,125,128,.22); --luz3: rgba(122,59,23,.42); --ceu1: #15222F; --ceu2: #101722; --ceu3: #0C0F16; --ceu4: #17100C; }
+[data-tema="escuro"][data-capa="codigo"] { --fundo: #111213; --faixa: #1A1B1E; --alto: #25272C; --passou: #141516; --texto: #EDF2EE; --fraco: #9499A1; --fio: #2B2D33;
+  --destaque: #5C88F2; --nodestaque: #070D1C; --marca: #EE8D4E; --namarca: #1A0D05; --caneta: #8FAAF4; --feito: #8CC79A; --saida: #E86A5E;
+  --bloco: #1B2033; --blocoh: #232A45; --blocook: #16241B; --listra: #17181B; --vazio: #25272C;
+  --luz1: rgba(40,73,151,.30); --luz2: rgba(151,88,54,.16); --luz3: rgba(40,73,151,.14); --ceu1: #1D1F27; --ceu2: #151618; --ceu3: #101112; --ceu4: #14100E; }
 #trilho, main { position: relative; z-index: 1; }
 
 button, input, select { font: inherit; color: inherit; }
@@ -273,6 +283,7 @@ input:not([type="checkbox"]):hover, select:hover { border-color: var(--fraco); }
 #capa { height: clamp(200px, 30vw, 440px); overflow: hidden; background: #0B0C12; position: relative; }
 #capa canvas.remoto { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
 #capa.video canvas.remoto { opacity: 1; }
+#capa canvas.suave { image-rendering: auto; }
 #capa video.fonte { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 #capa canvas, #capa img, #capa video:not(.fonte) { display: block; width: 100%; height: 100%; }
 #capa canvas { image-rendering: pixelated; }
@@ -283,8 +294,8 @@ input:not([type="checkbox"]):hover, select:hover { border-color: var(--fraco); }
 .inicio h2, .cols > div > h2:first-child { margin-top: 0; }
 .conta { color: var(--fraco); font-style: normal; font-weight: 400; font-size: 13px; margin-left: 8px; }
 .fichas { display: flex; gap: 4px; }
-.ficha { flex: 1; height: 96px; border-radius: 6px; background: #2F8CEB; color: #06142A; display: grid; place-items: center; font-weight: 700; font-size: 44px; position: relative; }
-.ficha::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid rgba(6,20,42,.35); }
+.ficha { flex: 1; height: 96px; border-radius: 6px; background: var(--destaque); color: var(--nodestaque); display: grid; place-items: center; font-weight: 700; font-size: 44px; position: relative; }
+.ficha::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid color-mix(in srgb, var(--nodestaque) 35%, transparent); }
 .ficha small { position: absolute; left: 8px; bottom: 5px; font-size: 9px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .cont { margin-top: 14px; background: var(--faixa); border: 1px solid var(--fio); border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--fraco); font-size: 12px; }
 .cont b { display: block; color: var(--texto); font-size: 17px; }
